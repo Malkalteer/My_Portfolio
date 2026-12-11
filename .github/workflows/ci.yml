@@ -1,0 +1,15 @@
+# يتأكد مع كل push أن المشروع يُبنى بدون أخطاء / Build check on every push
+name: CI
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix server
+      - run: node -e "import('./server/src/app.js').then(m => m.createApp())"
+      - run: npm install --prefix client
+      - run: npm run build --prefix client
