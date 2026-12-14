@@ -5,6 +5,8 @@ const messageSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true, maxlength: 120 },
     email: { type: String, required: true, trim: true, lowercase: true, maxlength: 200 },
     subject: { type: String, default: '', trim: true, maxlength: 200 },
+    projectType: { type: String, default: '', trim: true, maxlength: 60 },
+    budget: { type: String, default: '', trim: true, maxlength: 60 },
     body: { type: String, required: true, trim: true, maxlength: 5000 },
     read: { type: Boolean, default: false },
   },

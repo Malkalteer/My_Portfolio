@@ -27,6 +27,12 @@ export default function ProjectDetail() {
         {p.demo && <a className="btn btn-primary" href={p.demo} target="_blank" rel="noreferrer">↗ {t('projects.demo')}</a>}
       </div>
       {p.image && <img className="cover" src={assetUrl(p.image)} alt={tr(p.title)} />}
+      {['challenge', 'solution', 'results'].filter((k) => tr(p[k])).map((k) => (
+        <div key={k} className="story-block">
+          <div className="code-comment" dir="ltr">// {k}</div>
+          <p>{tr(p[k])}</p>
+        </div>
+      ))}
       <Markdown>{tr(p.content)}</Markdown>
     </article>
   );

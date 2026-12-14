@@ -9,13 +9,14 @@ const TABS = [
   { to: '/', key: 'home', file: 'home.jsx', icon: '⚛', color: '#61dafb' },
   { to: '/about', key: 'about', file: 'about.json', icon: '{}', color: '#f1e05a' },
   { to: '/projects', key: 'projects', file: 'projects/', icon: '▤', color: '#c792ea' },
+  { to: '/services', key: 'services', file: 'services.json', icon: '{}', color: '#ffcb6b', label: 'v.nav.services' },
   { to: '/blog', key: 'blog', file: 'blog.md', icon: 'M↓', color: '#82aaff' },
   { to: '/snippets', key: 'snippets', file: 'snippets.js', icon: 'JS', color: '#f7df1e' },
   { to: '/contact', key: 'contact', file: 'contact.sh', icon: '$_', color: '#00ff9c' },
 ];
 
 export default function Layout() {
-  const { t, lang, toggleLang, theme, toggleTheme } = useI18n();
+  const { t, lang, toggleLang, theme, toggleTheme, toggleMode } = useI18n();
   const { settings } = useSite();
   const { pathname } = useLocation();
   const [menu, setMenu] = useState(false);
@@ -34,6 +35,7 @@ export default function Layout() {
         </NavLink>
         <span className="titlebar-path" dir="ltr">~/alteer/{current.file}</span>
         <div className="titlebar-actions">
+          <button className="chip chip-mode" onClick={toggleMode} title={t('v.visitorMode')}>👁 <span className="sb-hide">{t('v.visitorMode')}</span></button>
           <button className="chip" onClick={toggleLang} title="Language">{lang === 'ar' ? 'EN' : 'ع'}</button>
           <button className="chip" onClick={toggleTheme} title="Theme">{theme === 'dark' ? '☀' : '☾'}</button>
           <button className="chip menu-btn" onClick={() => setMenu((m) => !m)} aria-label="menu">≡</button>
@@ -45,7 +47,7 @@ export default function Layout() {
           <NavLink key={tab.to} to={tab.to} end={tab.to === '/'} className="tab">
             <span className="tab-icon" style={{ color: tab.color }}>{tab.icon}</span>
             <span className="tab-file" dir="ltr">{tab.file}</span>
-            <span className="tab-label">{t(`nav.${tab.key}`)}</span>
+            <span className="tab-label">{t(tab.label || `nav.${tab.key}`)}</span>
           </NavLink>
         ))}
       </nav>

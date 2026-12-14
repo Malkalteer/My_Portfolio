@@ -7,6 +7,7 @@ import { SiteProvider } from './lib/SiteContext.jsx';
 import App from './App.jsx';
 import './styles/global.css';
 import './styles/admin.css';
+import './styles/visitor.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

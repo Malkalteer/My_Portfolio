@@ -31,6 +31,12 @@ export default function Messages() {
             </button>
             {open === m._id && (
               <div className="msg-body">
+                {(m.projectType || m.budget) && (
+                  <div className="msg-meta">
+                    {m.projectType && <span className="pill ok">{m.projectType}</span>}
+                    {m.budget && <span className="pill">💰 {m.budget}</span>}
+                  </div>
+                )}
                 <p dir="auto">{m.body}</p>
                 <div className="msg-actions">
                   <a className="btn btn-primary" href={`mailto:${m.email}?subject=${encodeURIComponent(`Re: ${m.subject || ''}`)}`}>↩ {t('admin.reply')}</a>

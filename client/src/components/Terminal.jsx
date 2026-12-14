@@ -4,14 +4,14 @@ import { useI18n } from '../i18n/I18nContext.jsx';
 import { useSite } from '../lib/SiteContext.jsx';
 import { api } from '../lib/api.js';
 
-const ROUTES = { home: '/', about: '/about', projects: '/projects', blog: '/blog', snippets: '/snippets', contact: '/contact', admin: '/admin' };
+const ROUTES = { home: '/', about: '/about', projects: '/projects', services: '/services', blog: '/blog', snippets: '/snippets', contact: '/contact', admin: '/admin' };
 
 /**
  * طرفية تفاعلية حقيقية: الزائر يكتب أوامر للتنقل في الموقع
  * Interactive terminal: visitors type commands to explore the site.
  */
 export default function Terminal() {
-  const { lang, tr, toggleLang, toggleTheme } = useI18n();
+  const { lang, tr, toggleLang, toggleTheme, setMode } = useI18n();
   const { settings } = useSite();
   const navigate = useNavigate();
   const [lines, setLines] = useState([]);
@@ -45,6 +45,7 @@ export default function Terminal() {
     ['theme', ar ? 'تبديل الثيم' : 'toggle theme'],
     ['date', ar ? 'التاريخ والوقت' : 'current date'],
     ['clear', ar ? 'مسح الشاشة' : 'clear screen'],
+    ['exit', ar ? 'العودة للوضع العادي' : 'back to normal mode'],
   ];
 
   const run = async (raw) => {
@@ -73,7 +74,7 @@ export default function Terminal() {
         else print({ text: `cd: ${arg}: ${ar ? 'لا يوجد مجلد بهذا الاسم' : 'no such directory'}`, cls: 'err' });
         break;
       }
-      case 'home': case 'about': case 'blog': case 'snippets': case 'contact':
+      case 'home': case 'about': case 'blog': case 'snippets': case 'contact': case 'services':
         navigate(ROUTES[name.toLowerCase()]);
         break;
       case 'projects': {
@@ -111,7 +112,10 @@ export default function Terminal() {
       case 'rm':
         print({ text: ar ? '🦅 الطير يحمي ملفاته. لا يمكن الحذف!' : '🦅 The eagle guards its files. Permission denied!', cls: 'err' });
         break;
-      case 'exit': print({ text: ar ? 'لا مفر، أنت هنا للأبد 😉' : "There's no escape 😉", cls: 'muted' }); break;
+      case 'exit':
+        print({ text: ar ? '👋 العودة للوضع العادي...' : '👋 Back to normal mode...', cls: 'accent' });
+        setTimeout(() => setMode('visitor'), 600);
+        break;
       default:
         print({ text: `${name}: ${ar ? "أمر غير معروف، اكتب 'help'" : "command not found, type 'help'"}`, cls: 'err' });
     }

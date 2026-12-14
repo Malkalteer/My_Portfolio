@@ -87,7 +87,13 @@ export function Field({ f, value, onChange }) {
       );
     case 'number': input = <input type="number" dir="ltr" value={value ?? 0} onChange={(e) => onChange(Number(e.target.value))} />; break;
     case 'select':
-      input = <select dir="ltr" value={value} onChange={(e) => onChange(e.target.value)}>{f.options.map((o) => <option key={o}>{o}</option>)}</select>;
+      input = (
+        <select dir={typeof f.options[0] === 'string' ? 'ltr' : 'auto'} value={value} onChange={(e) => onChange(e.target.value)}>
+          {f.options.map((o) => (typeof o === 'string'
+            ? <option key={o}>{o}</option>
+            : <option key={o.value} value={o.value}>{o.label[lang]}</option>))}
+        </select>
+      );
       break;
     case 'code':
       input = <textarea className="mono code-input" dir="ltr" rows={14} spellCheck="false" value={value || ''} required={f.required}

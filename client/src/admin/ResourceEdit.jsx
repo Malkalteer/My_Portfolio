@@ -5,6 +5,7 @@ import { api } from '../lib/api.js';
 import { RESOURCES, emptyItem } from './resources.js';
 import { Field } from './fields.jsx';
 import Loading from '../components/Loading.jsx';
+import { normCategory } from '../lib/categories.js';
 import NotFound from '../pages/NotFound.jsx';
 
 export default function ResourceEdit() {
@@ -20,8 +21,10 @@ export default function ResourceEdit() {
   useEffect(() => {
     if (!cfg) return;
     if (isNew) setItem(emptyItem(cfg.fields));
-    else api.get(`${cfg.endpoint}/${id}`).then(setItem).catch((e) => setErr(e.message));
-  }, [cfg, id, isNew]);
+    else api.get(`${cfg.endpoint}/${id}`)
+      .then((x) => setItem(resource === 'projects' ? { ...x, category: normCategory(x.category) } : x))
+      .catch((e) => setErr(e.message));
+  }, [cfg, id, isNew, resource]);
 
   if (!cfg) return <NotFound />;
   if (err && !item) return <p className="err">{err}</p>;

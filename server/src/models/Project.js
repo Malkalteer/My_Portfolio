@@ -7,9 +7,14 @@ const projectSchema = new mongoose.Schema(
     title: { type: i18n(true), required: true },
     summary: { type: i18n(), default: () => ({}) },
     content: { type: i18n(), default: () => ({}) }, // Markdown
+    // قصة المشروع بلغة بسيطة / Project story in plain language
+    client: { type: String, default: '', trim: true },
+    challenge: { type: i18n(), default: () => ({}) },
+    solution: { type: i18n(), default: () => ({}) },
+    results: { type: i18n(), default: () => ({}) },
     image: { type: String, default: '' },
     tech: [{ type: String, trim: true }],
-    category: { type: String, default: 'web', trim: true },
+    category: { type: String, default: 'website', trim: true },
     github: { type: String, default: '' },
     demo: { type: String, default: '' },
     featured: { type: Boolean, default: false },

@@ -122,3 +122,18 @@ textarea.mono, .code-input { font-family: 'JetBrains Mono', monospace; font-size
   .admin-content { padding: 1rem; }
   .skill-edit { grid-template-columns: 1fr 1fr; }
 }
+
+/* ---------- قوائم متكررة / Repeatable lists ---------- */
+.repeat { display: flex; flex-direction: column; gap: 0.9rem; }
+.repeat-item { border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.repeat-head { display: flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.8rem; border-bottom: 1px solid var(--border); }
+.repeat-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; padding: 0.9rem; }
+.repeat-fields .field.wide { grid-column: 1 / -1; }
+.icon-picker { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.icon-picker button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); cursor: pointer; }
+.icon-picker button.on { border-color: var(--accent); color: var(--accent); box-shadow: var(--glow); }
+.rating-input { display: flex; gap: 0.2rem; }
+.rating-input button { background: none; border: none; font-size: 1.4rem; color: var(--border); cursor: pointer; padding: 0; }
+.rating-input button.on { color: #fbbf24; }
+.msg-meta { display: flex; gap: 0.4rem; margin-top: 0.8rem; flex-wrap: wrap; }
+@media (max-width: 860px) { .repeat-fields { grid-template-columns: 1fr; } }

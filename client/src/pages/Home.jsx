@@ -21,7 +21,7 @@ export default function Home() {
     <div className="home">
       <section className="hero">
         <div className="hero-text">
-          <div className="code-comment"><span dir="ltr">// </span>{lang === 'ar' ? 'مرحباً بالعالم' : 'hello, world'}</div>
+          <div className="code-comment">// {lang === 'ar' ? 'مرحباً بالعالم' : 'hello, world'}</div>
           <p className="hero-hello">{t('hero.hello')}</p>
           <h1 className="hero-name">
             <span className="kw" dir="ltr">const</span>{' '}

@@ -12,12 +12,12 @@ router.post(
   '/',
   sendLimiter,
   ah(async (req, res) => {
-    const { name, email, subject, body, website } = req.body || {};
+    const { name, email, subject, body, website, projectType, budget } = req.body || {};
     if (website) return res.status(201).json({ ok: true }); // honeypot ضد البوتات
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || ''))) {
       return res.status(400).json({ message: 'Invalid email' });
     }
-    await Message.create({ name, email, subject, body });
+    await Message.create({ name, email, subject, body, projectType, budget });
     res.status(201).json({ ok: true });
   })
 );
