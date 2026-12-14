@@ -10,7 +10,7 @@ services:
       MONGO_URI: mongodb://mongo:27017/alteer
       NODE_ENV: production
     ports:
-      - "5000:5000"
+      - "127.0.0.1:5000:5000"   # متاح فقط لـ Nginx على نفس السيرفر
     volumes:
       - uploads:/app/server/uploads
     depends_on:
